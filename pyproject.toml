@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nextiot"
+version = "0.6.0"
+description = "NextIoT for Python: a Linux computer (a Raspberry Pi, a gateway, a PC) as a NextIoT device."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "NextLabs"}]
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Networking :: Monitoring",
+]
+
+[project.urls]
+Homepage = "https://github.com/nextlabs-iot/nextiot-python"
+Source = "https://github.com/nextlabs-iot/nextiot-python"
+Issues = "https://github.com/nextlabs-iot/nextiot-python/issues"
+Changelog = "https://github.com/nextlabs-iot/nextiot-python/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["nextiot"]

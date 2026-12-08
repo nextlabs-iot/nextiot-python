@@ -1,0 +1,68 @@
+{
+  "key": "nextiot-python",
+  "name": "NextIoT for Python",
+  "folder": "nextiot-python",
+  "version": "0.6.0",
+  "framework": "python",
+  "description": "A Python package that makes a Linux computer (a Raspberry Pi, a gateway, a PC) a NextIoT device: timestamped data over HTTPS or MQTT with an outbox kept on disk, dashboard controls and commands, device logs from Python's logging, and settings from the console. The same rules as NextIoT for Arduino and ESP-IDF; only Python's standard library is used.",
+  "platforms": [
+    "linux",
+    "raspberry-pi",
+    "windows",
+    "macos"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "python": ">=3.8"
+  },
+  "examples": [
+    {
+      "key": "SendData",
+      "title": "Send data",
+      "description": "Two values every 30 seconds: the smallest NextIoT program.",
+      "path": "examples/SendData"
+    },
+    {
+      "key": "DashboardControls",
+      "title": "Dashboard controls",
+      "description": "A switch drives an output with bind_output(); a slider runs your own command; the state is reported back.",
+      "path": "examples/DashboardControls"
+    },
+    {
+      "key": "OfflineBuffer",
+      "title": "Timestamps and offline buffer",
+      "description": "Readings keep the time they were measured and wait on disk while the server is unreachable.",
+      "path": "examples/OfflineBuffer"
+    },
+    {
+      "key": "Mqtt",
+      "title": "MQTT",
+      "description": "Data and commands over one MQTT connection instead of HTTPS requests.",
+      "path": "examples/Mqtt"
+    },
+    {
+      "key": "Logs",
+      "title": "Device logs",
+      "description": "Python's logging records on the device's Logs tab.",
+      "path": "examples/Logs"
+    },
+    {
+      "key": "RemoteConfig",
+      "title": "Settings from the console",
+      "description": "Change the send interval with the set_config command, no new code.",
+      "path": "examples/RemoteConfig"
+    },
+    {
+      "key": "SystemStats",
+      "title": "Computer health (Raspberry Pi)",
+      "description": "CPU temperature, load, memory and disk every minute, as a systemd service.",
+      "path": "examples/SystemStats"
+    },
+    {
+      "key": "VerifiedServer",
+      "title": "Verified server (CA)",
+      "description": "The computer's public CAs, or a CA of your own for a NextIoT with its own certificate.",
+      "path": "examples/VerifiedServer"
+    }
+  ]
+}

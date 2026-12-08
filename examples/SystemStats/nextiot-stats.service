@@ -1,0 +1,31 @@
+# A systemd service: starts with the computer, starts again if it stops.
+#
+#   sudo mkdir -p /opt/nextiot-stats
+#   sudo cp main.py /opt/nextiot-stats/
+#   sudo cp -r ../../nextiot /opt/nextiot-stats/      # the library, from the zip
+#   sudo cp nextiot-stats.service /etc/systemd/system/
+#   sudo install -m 600 /dev/null /etc/nextiot-stats.env   # then put the three lines below in it
+#       NEXTIOT_SERVER=https://iot.example.org/api/v1
+#       NEXTIOT_DEVICE_ID=pi-001
+#       NEXTIOT_DEVICE_SECRET=...
+#   sudo systemctl enable --now nextiot-stats
+#   journalctl -u nextiot-stats -f
+
+[Unit]
+Description=NextIoT computer health
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/nextiot-stats.env
+Environment=NEXTIOT_STATE_DIR=/var/lib/nextiot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/nextiot-stats/main.py
+Restart=always
+RestartSec=10
+# Its own user with no rights, and a writable /var/lib/nextiot for the outbox.
+DynamicUser=yes
+StateDirectory=nextiot
+
+[Install]
+WantedBy=multi-user.target
